@@ -1,13 +1,16 @@
-import React, { FunctionComponent } from 'react';
-import styled from 'styled-components';
+import React, {ReactElement} from 'react';
 
-const Wrapper = styled.div`
-    font-size: 2rem;
-    text-align: center;
-`;
+function convertProps(haystack: string[], needle: string): number[] {
+    return haystack
+        .map((straw, i) => straw === needle ? i : null)
+        .filter(i => i != null);
+}
 
-const App: FunctionComponent = () => (
-    <Wrapper>Welcome to React TS template!</Wrapper>
-);
+function App(props: { haystack: string[], needle: string }): ReactElement {
+    const matches = convertProps(props.haystack, props.needle);
+    return (
+        <div>Found {matches.length}</div>
+    );
+}
 
 export default App;

@@ -1,17 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-import App from '@root/App';
-import reportWebVitals from '@root/utils/reportWebVitals';
+import App from './App';
 
 ReactDOM.render(
     <React.StrictMode>
-        <App />
+        {/*I know that the array is always new, but the point is to show type erasing.*/}
+        <App haystack={['a', 'b']} needle={'b'}/>
     </React.StrictMode>,
     document.getElementById('root')
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
