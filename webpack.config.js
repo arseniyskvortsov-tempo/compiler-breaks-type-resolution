@@ -21,8 +21,8 @@ module.exports = function(env, argv) {
                     test: /\.(js|ts)x?$/,
                     exclude: /node_modules/,
                     use: [
-                        {loader: 'ts-loader'},
                         {loader: reactCompilerLoader,},
+                        {loader: 'ts-loader'},
                     ]
                 },
             ]
