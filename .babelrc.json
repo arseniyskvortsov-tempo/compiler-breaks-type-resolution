@@ -1,6 +1,6 @@
 {
     "plugins": [
-        ["babel-plugin-react-compiler", {"target": "17"}]
+        "babel-plugin-react-compiler"
     ],
     "presets": [
         "@babel/preset-react"
