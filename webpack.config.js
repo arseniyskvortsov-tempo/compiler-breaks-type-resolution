@@ -1,4 +1,5 @@
 const path = require('path');
+const { defineReactCompilerLoaderOption, reactCompilerLoader } = require('react-compiler-webpack');
 
 module.exports = function(env, argv) {
     const isProduction = argv.mode === 'production';
@@ -20,10 +21,15 @@ module.exports = function(env, argv) {
                     test: /\.(js|ts)x?$/,
                     exclude: /node_modules/,
                     use: [
-                        // {loader: 'ts-loader'},
-                        {loader: 'babel-loader',},
+                        {loader: 'ts-loader'},
+                        {
+                            loader: reactCompilerLoader,
+                            options: defineReactCompilerLoaderOption({
+                                target: '17',
+                            })
+                        },
                     ]
-                }
+                },
             ]
         },
         optimization: {
