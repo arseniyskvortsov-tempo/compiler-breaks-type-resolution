@@ -1,6 +1,7 @@
 import React, {ReactElement} from 'react';
 
-function convertProps(haystack: string[], needle: string): number[] {
+// Try to remove parameter types - it will trigger "implicitly has an 'any' type."
+function convertProps(haystack: string[], needle: string) {
     return haystack
         .map((straw, i) => straw === needle ? i : null)
         .filter(i => i != null);

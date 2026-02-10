@@ -3,7 +3,6 @@
         ["babel-plugin-react-compiler", {"target": "17"}]
     ],
     "presets": [
-        "@babel/preset-react",
-        "@babel/preset-typescript"
+        "@babel/preset-react"
     ]
 }
